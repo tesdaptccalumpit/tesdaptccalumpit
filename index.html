@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>TESDA PTC Calumpit | Official Online Registration Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+background: linear-gradient(125deg, #0a2f6c 0%, #9e2a2a 100%);
+font-family: 'Inter', sans-serif;
+padding: 2rem 1.5rem;
+color: #1e2a3e;
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+}
+
+body::before {
+content: "";
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.08"><path fill="white" d="M50,0 L61,35 L97,35 L68,57 L79,92 L50,70 L21,92 L32,57 L3,35 L39,35 Z"/><circle cx="50" cy="48" r="8" fill="white"/></svg>');
+background-repeat: repeat;
+background-size: 48px;
+pointer-events: none;
+z-index: 0;
+}
+
+.page-container {
+max-width: 1280px;
+margin: 0 auto;
+background: #ffffff;
+border-radius: 2rem;
+box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.4);
+overflow: hidden;
+transition: all 0.2s ease;
+width: 100%;
+position: relative;
+z-index: 2;
+}
+
+/* REDESIGNED HEADER: CENTERED WITH BLUE & RED GRADIENT */
+.tesda-header {
+background: linear-gradient(98deg, #0b2b5c 0%, #aa2e2e 100%);
+padding: 1.5rem 2.5rem;
+color: white;
+position: relative;
+overflow: hidden;
+text-align: center;
+}
+
+/* Centered header row - everything centered */
+.header-title-row {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 1.5rem;
+flex-wrap: wrap;
+margin-bottom: 0.5rem;
+}
+
+/* Logo styling for consistent size */
+.header-logo {
+height: 100px;
+width: 100px;
+object-fit: contain;
+filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+/* Title styling centered */
+.header-title h1 {
+font-weight: 700;
+font-size: 2rem;
+letter-spacing: -0.3px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 12px;
+flex-wrap: wrap;
+margin: 0.5rem 0;
+}
+
+.header-title h1 span {
+background: #f5b042;
+font-size: 1rem;
+padding: 0.2rem 1rem;
+border-radius: 40px;
+color: #1e2a3e;
+font-weight: 600;
+}
+
+.tesda-header p {
+margin-top: 0.4rem;
+opacity: 0.9;
+font-weight: 400;
+font-size: 0.9rem;
+letter-spacing: 0.3px;
+text-align: center;
+}
+
+/* Logo groups */
+.header-logo-left {
+display: flex;
+align-items: center;
+}
+
+.header-logos-right {
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.header-title-container {
+text-align: center;
+}
+
+.form-body {
+padding: 2rem 2.5rem;
+}
+
+.confirmation-body {
+padding: 2.5rem 2.5rem;
+text-align: center;
+}
+
+.survey-body {
+padding: 2rem 2.5rem;
+}
+
+/* ABOUT US PAGE STYLES */
+.about-us-content {
+padding: 1rem 0 1.5rem 0;
+}
+
+.about-story {
+background: #fefaf0;
+border-radius: 24px;
+padding: 1.5rem;
+margin: 1.5rem 0;
+border-left: 5px solid #0b2b5c;
+}
+
+.about-story h3 {
+color: #0b2b5c;
+margin-bottom: 0.8rem;
+font-size: 1.2rem;
+}
+
+.about-story p {
+line-height: 1.6;
+color: #2d3e50;
+}
+
+/* Vision, Mission, Goal Cards - Bottom Section */
+.vmg-section {
+margin-top: 2rem;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1.5rem;
+margin-bottom: 1rem;
+}
+
+.vmg-card {
+background: #f9fafc;
+border-radius: 24px;
+padding: 1.5rem;
+border-left: 5px solid #f5b042;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+transition: transform 0.2s ease;
+}
+
+.vmg-card:hover {
+transform: translateY(-3px);
+}
+
+.vmg-card h3 {
+color: #0b2b5c;
+font-size: 1.2rem;
+margin-bottom: 0.8rem;
+font-weight: 700;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.vmg-card p {
+color: #2d3e50;
+line-height: 1.5;
+font-size: 0.92rem;
+}
+
+.goal-list {
+list-style: none;
+padding-left: 0;
+margin-top: 0.5rem;
+}
+
+.goal-list li {
+margin-bottom: 0.7rem;
+padding-left: 1.4rem;
+position: relative;
+color: #2d3e50;
+line-height: 1.5;
+font-size: 0.9rem;
+}
+
+.goal-list li::before {
+content: "🎯";
+position: absolute;
+left: 0;
+color: #aa2e2e;
+}
+
+/* Image banner styles */
+.image-banner {
+width: 100%;
+margin: 1rem 0;
+border-radius: 24px;
+overflow: hidden;
+box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.image-banner img {
+width: 100%;
+height: auto;
+display: block;
+object-fit: cover;
+}
+
+.image-banner-top {
+margin-bottom: 1.5rem;
+}
+
+.image-banner-bottom {
+margin: 1rem 0 1.5rem 0;
+}
+
+.section-title {
+font-size: 1.4rem;
+font-weight: 600;
+border-left: 5px solid #aa2e2e;
+padding-left: 1rem;
+margin: 1.5rem 0 1.2rem 0;
+color: #0b2b5c;
+}
+
+.section-title:first-of-type {
+margin-top: 0;
+}
+
+.grid-2 {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 1.5rem;
+}
+
+.form-field {
+display: flex;
+flex-direction: column;
+gap: 0.5rem;
+}
+
+.form-field label {
+font-weight: 600;
+font-size: 0.85rem;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+color: #2c4b3e;
+}
+
+input, select, textarea {
+padding: 0.85rem 1rem;
+border: 1.5px solid #e2e8f0;
+border-radius: 16px;
+font-size: 0.95rem;
+font-family: 'Inter', sans-serif;
+transition: 0.2s;
+background: #fefefe;
+width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+outline: none;
+border-color: #aa2e2e;
+box-shadow: 0 0 0 3px rgba(170,46,46,0.2);
+}
+
+.qual-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 0.8rem 1.2rem;
+background: #f9fafc;
+padding: 1.4rem 1.8rem;
+border-radius: 24px;
+border: 1px solid #eef2f6;
+}
+
+.qual-item {
+display: flex;
+align-items: center;
+gap: 10px;
+cursor: pointer;
+}
+
+.qual-item input {
+width: 18px;
+height: 18px;
+accent-color: #aa2e2e;
+margin: 0;
+flex-shrink: 0;
+}
+
+.qual-item label {
+font-weight: 500;
+font-size: 0.9rem;
+text-transform: none;
+letter-spacing: normal;
+color: #1f2f3a;
+}
+
+.radio-group {
+display: flex;
+gap: 2rem;
+align-items: center;
+flex-wrap: wrap;
+background: #f9fafc;
+padding: 0.6rem 1rem;
+border-radius: 40px;
+border: 1px solid #e2e8f0;
+}
+
+.radio-group div {
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.radio-group input {
+width: 18px;
+height: 18px;
+margin: 0;
+}
+
+.checkbox-group {
+background: #f9fafc;
+padding: 1.2rem 1.5rem;
+border-radius: 24px;
+border: 1px solid #e2e8f0;
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+gap: 0.8rem;
+}
+
+.check-item {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.check-item input {
+width: 18px;
+height: 18px;
+accent-color: #0b2b5c;
+}
+
+button.submit-btn {
+background: linear-gradient(95deg, #0b2b5c, #aa2e2e);
+color: white;
+font-size: 1.2rem;
+font-weight: 600;
+padding: 1rem 2rem;
+width: 100%;
+border: none;
+border-radius: 50px;
+cursor: pointer;
+margin-top: 2rem;
+transition: all 0.2s ease;
+box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+letter-spacing: 0.3px;
+}
+
+button.submit-btn:hover {
+background: linear-gradient(95deg, #1f3f7a, #c23e3e);
+transform: scale(0.98);
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+button.submit-btn:disabled {
+background: #9bb7ae;
+cursor: not-allowed;
+transform: none;
+}
+
+.btn-secondary {
+background: #2c5f4d;
+color: white;
+font-size: 1rem;
+font-weight: 500;
+padding: 0.8rem 2rem;
+border: none;
+border-radius: 50px;
+cursor: pointer;
+transition: all 0.2s ease;
+text-decoration: none;
+display: inline-block;
+margin-top: 1.5rem;
+}
+
+.btn-secondary:hover {
+background: #1a4738;
+transform: scale(0.98);
+}
+
+.btn-clear {
+background: #7f8c8d;
+margin-left: 0;
+}
+
+.btn-clear:hover {
+background: #5d6e6f;
+}
+
+.btn-survey {
+background: linear-gradient(95deg, #f5b042, #e09e3a);
+color: #1e2a3e;
+font-weight: 600;
+margin-top: 1.5rem;
+}
+
+.btn-survey:hover {
+background: linear-gradient(95deg, #e09e3a, #c98a2e);
+transform: scale(0.98);
+}
+
+.button-group {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 1rem;
+margin-top: 2rem;
+}
+
+.button-group .btn-secondary {
+margin-top: 0;
+flex: 1;
+text-align: center;
+}
+
+.button-group .submit-btn {
+margin-top: 0;
+flex: 2;
+}
+
+/* Survey specific styles */
+.survey-intro {
+background: #fefaf0;
+border-radius: 20px;
+padding: 1.5rem;
+margin: 1.5rem 0;
+border-left: 5px solid #f5b042;
+line-height: 1.6;
+}
+
+.survey-section {
+background: #f9fafc;
+border-radius: 20px;
+padding: 1.5rem;
+margin: 1.5rem 0;
+border: 1px solid #e2e8f0;
+}
+
+.survey-section h3 {
+color: #0b2b5c;
+margin-bottom: 1.2rem;
+font-size: 1.1rem;
+}
+
+.survey-radio-group {
+display: flex;
+flex-direction: column;
+gap: 0.8rem;
+margin: 1rem 0;
+}
+
+.survey-radio-item {
+display: flex;
+align-items: flex-start;
+gap: 10px;
+padding: 0.5rem;
+border-radius: 12px;
+transition: background 0.2s;
+}
+
+.survey-radio-item:hover {
+background: #f0f4f8;
+}
+
+.survey-radio-item input {
+width: 18px;
+height: 18px;
+margin-top: 2px;
+flex-shrink: 0;
+}
+
+.survey-radio-item label {
+font-weight: 400;
+font-size: 0.9rem;
+text-transform: none;
+letter-spacing: normal;
+color: #1f2f3a;
+line-height: 1.4;
+}
+
+.sq-dimension {
+display: flex;
+align-items: flex-start;
+gap: 15px;
+padding: 1rem;
+border-bottom: 1px solid #e2e8f0;
+}
+
+.sq-dimension:last-child {
+border-bottom: none;
+}
+
+.sq-dimension .sq-number {
+background: #0b2b5c;
+color: white;
+width: 32px;
+height: 32px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 600;
+font-size: 0.9rem;
+flex-shrink: 0;
+}
+
+.sq-dimension .sq-text {
+flex: 1;
+font-size: 0.9rem;
+color: #2d3e50;
+line-height: 1.4;
+}
+
+.sq-dimension .sq-options {
+display: flex;
+gap: 1rem;
+flex-wrap: wrap;
+align-items: center;
+}
+
+.sq-dimension .sq-options label {
+font-size: 0.85rem;
+display: flex;
+align-items: center;
+gap: 4px;
+cursor: pointer;
+}
+
+.sq-dimension .sq-options input {
+width: 16px;
+height: 16px;
+}
+
+.client-type-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+gap: 0.8rem;
+margin: 1rem 0;
+}
+
+.service-type-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+gap: 0.8rem;
+margin: 1rem 0;
+}
+
+.check-icon {
+font-size: 4rem;
+background: linear-gradient(135deg, #0b2b5c, #aa2e2e);
+width: 90px;
+height: 90px;
+line-height: 90px;
+border-radius: 50%;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 1.5rem;
+color: white;
+box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.confirmation-title {
+font-size: 2rem;
+font-weight: 700;
+color: #0b2b5c;
+margin-bottom: 1rem;
+}
+
+.confirmation-message {
+font-size: 1.1rem;
+color: #aa2e2e;
+margin-bottom: 2rem;
+line-height: 1.6;
+}
+
+.info-card {
+background: #f4f9f6;
+border-radius: 24px;
+padding: 1.5rem;
+margin: 1.5rem 0;
+text-align: left;
+border-left: 5px solid #f5b042;
+}
+
+.info-card p {
+margin: 0.5rem 0;
+font-size: 0.95rem;
+}
+
+.info-card strong {
+color: #0b2b5c;
+}
+
+.ref-number {
+background: white;
+padding: 0.5rem 1rem;
+border-radius: 40px;
+font-family: monospace;
+font-size: 1.1rem;
+font-weight: 600;
+display: inline-block;
+margin: 1rem 0;
+letter-spacing: 1px;
+border: 1px solid #cbd5e0;
+}
+
+.whats-next-box {
+background: #e6f4ea;
+border-radius: 20px;
+padding: 1rem;
+margin: 1rem 0;
+text-align: left;
+}
+
+.whats-next-box p {
+margin: 0.5rem 0;
+font-size: 0.95rem;
+line-height: 1.5;
+}
+
+.whats-next-box .whats-next-title {
+font-weight: 600;
+margin-bottom: 0.5rem;
+font-size: 1rem;
+}
+
+footer {
+background: #f4f7fa;
+text-align: center;
+padding: 1rem;
+font-size: 0.8rem;
+color: #4a5b6e;
+border-top: 1px solid #e2edf2;
+}
+
+.hidden {
+display: none;
+}
+
+small.hint {
+font-size: 0.7rem;
+color: #6c7a89;
+margin-top: 4px;
+display: block;
+}
+
+.loading-spinner {
+display: inline-block;
+width: 20px;
+height: 20px;
+border: 2px solid rgba(255,255,255,0.3);
+border-radius: 50%;
+border-top-color: white;
+animation: spin 0.8s linear infinite;
+margin-right: 8px;
+}
+
+@keyframes spin {
+to { transform: rotate(360deg); }
+}
+
+.single-select-hint {
+font-size: 0.75rem;
+color: #aa2e2e;
+margin-top: 8px;
+font-weight: 500;
+}
+
+.nav-buttons {
+display: flex;
+justify-content: space-between;
+gap: 1rem;
+margin-top: 2rem;
+flex-wrap: wrap;
+}
+
+.nav-buttons .btn-secondary {
+margin-top: 0;
+flex: 1;
+text-align: center;
+min-width: 200px;
+}
+
+.back-link {
+background: transparent;
+color: #0b2b5c;
+border: 2px solid #0b2b5c;
+margin-top: 0;
+}
+
+.back-link:hover {
+background: #e9f3ef;
+transform: none;
+}
+
+.survey-thankyou {
+text-align: center;
+padding: 3rem 1rem;
+}
+
+.survey-thankyou .check-icon {
+background: linear-gradient(135deg, #f5b042, #e09e3a);
+}
+
+@media (max-width: 880px) {
+.vmg-section {
+grid-template-columns: 1fr;
+gap: 1rem;
+}
+.sq-dimension {
+flex-direction: column;
+gap: 10px;
+}
+}
+
+@media (max-width: 780px) {
+.form-body, .confirmation-body, .survey-body {
+padding: 1.5rem;
+}
+.grid-2 {
+grid-template-columns: 1fr;
+gap: 1rem;
+}
+.qual-grid, .checkbox-group {
+grid-template-columns: 1fr;
+}
+.confirmation-title {
+font-size: 1.5rem;
+}
+.tesda-header h1 {
+font-size: 1.4rem;
+}
+.button-group {
+flex-direction: column;
+}
+.button-group .btn-secondary, .button-group .submit-btn {
+width: 100%;
+}
+.header-logo {
+height: 55px;
+width: 55px;
+}
+.header-title-row {
+gap: 0.8rem;
+}
+.nav-buttons {
+flex-direction: column;
+}
+.nav-buttons .btn-secondary {
+width: 100%;
+}
+}
+
+@media (max-width: 480px) {
+.header-logo {
+height: 45px;
+width: 45px;
+}
+.header-title h1 {
+font-size: 1.2rem;
+}
+.header-title h1 span {
+font-size: 0.7rem;
+}
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: ABOUT US PAGE (FRONT PAGE) -->
+<div id="aboutPage" class="page-container">
+<div class="tesda-header">
+<div class="header-title">
+<div class="header-title-row">
+<div class="header-logo-left">
+<img src="ptc-logo.png" class="header-logo" alt="PTC Logo" onerror="this.style.display='none'">
+</div>
+<div class="header-title-container">
+<h1>TESDA PTC Calumpit<span>Online Registration</span></h1>
+</div>
+<div class="header-logos-right">
+<img src="logo 1.png" class="header-logo" alt="Logo 1" onerror="this.style.display='none'">
+<img src="logo 2.png" class="header-logo" alt="Logo 2" onerror="this.style.display='none'">
+</div>
+</div>
+<p>Training for Empowerment | Register for TVET Programs Online</p>
+</div>
+</div>
+<div class="form-body">
+<div class="section-title">📖 ABOUT US</div>
+
+<!-- TOP IMAGE: tes9.png -->
+<div class="image-banner image-banner-top">
+<img src="tes9.png" alt="TESDA PTC Calumpit Facility" onerror="this.style.display='none'">
+</div>
+
+<div class="about-us-content">
+<!-- About Us Story Section -->
+<div class="about-story">
+
+<p>PTC Calumpit was established in April 1992 thru Calumpit Sangguniang Bayan Resolution No. 46-92 of LGU-Calumpit in response to the growing needs of industries for skilled manpower in the province. </p>
+<p>
+The land and buildings (except the administration office) is owned and built by the local government. It operates on the strength of a Deed of Usufruct between TESDA-III and LGU-Calumpit. The renewed contract was forged on November 8, 2018. The term is good for 15 years.
+</p>
+</div>
+
+<!-- BOTTOM IMAGE: tes8.png -->
+<div class="image-banner image-banner-bottom">
+<img src="tes8.png" alt="TESDA PTC Calumpit Training" onerror="this.style.display='none'">
+</div>
+
+<!-- Vision, Mission, Goal Cards - Placed at the bottom of tes8 -->
+<div class="vmg-section">
+<div class="vmg-card">
+<h3>🌟 Vision</h3>
+<p>Model Green TVET Training Center in Central Luzon</p>
+</div>
+<div class="vmg-card">
+<h3>🎯 Mission</h3>
+<p>Cultivate a culture of innovativeness and sustainable practices within our institution and community in providing high-quality technical and vocational education and training.</p>
+</div>
+<div class="vmg-card">
+<h3>⚡ Goal</h3>
+<ul class="goal-list">
+<li>Sustainable development and renewable energy-themed programs and projects</li>
+<li>To produce highly competitive, innovative and industry-ready graduates</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="nav-buttons">
+<button id="aboutNextBtn" class="btn-secondary" style="background: linear-gradient(95deg, #0b2b5c, #aa2e2e);">START MY REGISTRATION →</button>
+<button id="openSurveyBtn" class="btn-secondary btn-survey">📋 CLIENT SATISFACTION SURVEY</button>
+</div>
+</div>
+<footer>🇵🇭 TESDA PTC Calumpit – Green TVET Training Center | UTPRAS Program</footer>
+</div>
+
+<!-- PAGE 2: CLIENT SATISFACTION SURVEY -->
+<div id="surveyPage" class="page-container hidden">
+<div class="tesda-header">
+<div class="header-title">
+<div class="header-title-row">
+<div class="header-logo-left">
+<img src="ptc-logo.png" class="header-logo" alt="PTC Logo" onerror="this.style.display='none'">
+</div>
+<div class="header-title-container">
+<h1>TESDA PTC Calumpit<span>Client Satisfaction Survey</span></h1>
+</div>
+<div class="header-logos-right">
+<img src="logo 1.png" class="header-logo" alt="Logo 1" onerror="this.style.display='none'">
+<img src="logo 2.png" class="header-logo" alt="Logo 2" onerror="this.style.display='none'">
+</div>
+</div>
+<p>Ang inyong kasagutan ay makakatulong upang mas mapabuti ang aming serbisyo publiko</p>
+</div>
+</div>
+<div class="survey-body">
+<form id="surveyForm" novalidate>
+<div class="survey-intro">
+<p><strong>Minamahal naming Kliyente,</strong></p>
+<p>Ang personal na impormasyon na inyong ibabahagi ay mananatiling kumpidensiyal. Ang survey na ito ay tungkol sa inyong naging karanasan sa kakatapos lamang na transaksyon, upang mas mapabuti at lalong mapahusay ang aming serbisyo publiko.</p>
+<p><em>Maaari ring piliin na hindi sagutan ang survey na ito.</em></p>
+</div>
+
+<div class="section-title">📋 PERSONAL NA IMPORMASYON</div>
+<div class="grid-2">
+<div class="form-field"><label>Uri ng Kliyente *</label>
+<select id="surveyClientType" required>
+<option value="" disabled selected>-- Pumili --</option>
+<option value="Mamamayan">Mamamayan</option>
+<option value="Gobyerno (Empleyado o Ahensya)">Gobyerno (Empleyado o Ahensya)</option>
+</select>
+</div>
+<div class="form-field"><label>Petsa *</label><input type="date" id="surveyDate" required></div>
+<div class="form-field"><label>Pangalan *</label><input type="text" id="surveyName" placeholder="Buong Pangalan" required></div>
+<div class="form-field"><label>Email Address *</label><input type="email" id="surveyEmail" placeholder="email@example.com" required></div>
+<div class="form-field"><label>Kasarian *</label>
+<div class="radio-group">
+<div><input type="radio" name="surveySex" value="Lalaki" id="surveyMale" required> <label for="surveyMale">Lalaki</label></div>
+<div><input type="radio" name="surveySex" value="Babae" id="surveyFemale" required> <label for="surveyFemale">Babae</label></div>
+</div>
+</div>
+<div class="form-field"><label>Numero ng Telepono *</label><input type="tel" id="surveyPhone" placeholder="09XX XXX XXXX" required></div>
+<div class="form-field"><label>Uri ng Serbisyo ayon sa Citizen's Charter *</label>
+<select id="surveyServiceType" required>
+<option value="" disabled selected>-- Pumili --</option>
+<option value="Assessment at Certification">Assessment at Certification</option>
+<option value="Rehistrasyon ng Programang Pagsasanay">Rehistrasyon ng Programang Pagsasanay</option>
+<option value="Scholarship">Scholarship</option>
+<option value="Administratibo">Administratibo</option>
+<option value="Iba pa">Iba pa</option>
+</select>
+</div>
+</div>
+
+<div class="survey-section">
+<h3>📄 CITIZEN'S CHARTER (CC)</h3>
+<p style="font-size:0.9rem; color:#2d3e50; margin-bottom:1rem;">Ang Citizen's Charter ay isang opisyal na dokumento na naglalaman ng mga serbisyo sa isang ahensya/opisina ng gobyerno. Makikita rito ang mga kinakailangang dokumento, kaukulang bayarin, at pangkabuuang oras ng pagproseso.</p>
+<p style="font-weight:600; margin-bottom:0.8rem;">CC1: Alin sa mga sumusunod ang naglalarawan ng iyong kaalaman sa Citizens Charter? *</p>
+<div class="survey-radio-group" id="cc1Group">
+<div class="survey-radio-item"><input type="radio" name="cc1" value="Alam ko ang Citizens Charter at nakita ko ito sa napuntahang opisina." id="cc1_1" required> <label for="cc1_1">1. Alam ko ang Citizens Charter at nakita ko ito sa napuntahang opisina.</label></div>
+<div class="survey-radio-item"><input type="radio" name="cc1" value="Alam ko ang Citizens Charter pero hindi ko ito nakita sa napuntahang opisina." id="cc1_2"> <label for="cc1_2">2. Alam ko ang Citizens Charter pero hindi ko ito nakita sa napuntahang opisina.</label></div>
+<div class="survey-radio-item"><input type="radio" name="cc1" value="Nalaman ko ang Citizens Charter nang makita ko ito sa napuntahang opisina." id="cc1_3"> <label for="cc1_3">3. Nalaman ko ang Citizens Charter nang makita ko ito sa napuntahang opisina.</label></div>
+<div class="survey-radio-item"><input type="radio" name="cc1" value="Hindi ko alam kung ano ang Citizens Charter at wala akong nakita sa napuntahang opisina." id="cc1_4"> <label for="cc1_4">4. Hindi ko alam kung ano ang Citizens Charter at wala akong nakita sa napuntahang opisina. (Lagyan ng tsek ang N/A sa CC2 at CC3)</label></div>
+</div>
+
+<p style="font-weight:600; margin-bottom:0.8rem;">CC2: Kung alam ang Citizens Charter (Nag-tsek sa opsyon 1-3 sa CC1), masasabi mo ba na ang Citizens Charter nang napuntahang opisina ay... *</p>
+<div class="survey-radio-group" id="cc2Group">
+<div class="survey-radio-item"><input type="radio" name="cc2" value="Madaling makita" id="cc2_1" required> <label for="cc2_1">1. Madaling makita</label></div>
+<div class="survey-radio-item"><input type="radio" name="cc2" value="Medyo madaling makita" id="cc2_2"> <label for="cc2_2">2. Medyo madaling makita</label></div>
+<div class="survey-radio-item"><input type="radio" name="cc2" value="Mahirap makita" id="cc2_3"> <label for="cc2_3">3. Mahirap makita</label></div>
+<div class="survey-radio-item"><input type="radio" name="cc2" value="Hindi makita" id="cc2_4"> <label for="cc2_4">4. Hindi makita</label></div>
+<div class="survey-radio-item"><input type="radio" name="cc2" value="N/A" id="cc2_na"> <label for="cc2_na">5. N/A</label></div>
+</div>
+
+<p style="font-weight:600; margin-bottom:0.8rem;">CC3: Kung alam ang Citizens Charter (Nag-tsek sa opsyon 1-3 sa CC1), gaano nakatulong ang Citizens Charter sa transaksyon mo? *</p>
+<div class="survey-radio-group" id="cc3Group">
+<div class="survey-radio-item"><input type="radio" name="cc3" value="Sobrang nakatulong" id="cc3_1" required> <label for="cc3_1">1. Sobrang nakatulong</label></div>
+<div class="survey-radio-item"><input type="radio" name="cc3" value="Nakatulong naman" id="cc3_2"> <label for="cc3_2">2. Nakatulong naman</label></div>
+<div class="survey-radio-item"><input type="radio" name="cc3" value="Hindi nakatulong" id="cc3_3"> <label for="cc3_3">3. Hindi nakatulong</label></div>
+<div class="survey-radio-item"><input type="radio" name="cc3" value="N/A" id="cc3_na"> <label for="cc3_na">4. N/A</label></div>
+</div>
+</div>
+
+<div class="survey-section">
+<h3>⭐ SERVICE QUALITY DIMENSIONS</h3>
+<p style="font-size:0.9rem; color:#4a5b6e; margin-bottom:1rem;">Mangyaring i-rate ang inyong karanasan. Pumili ng: <strong>Lubos na Sumasang-ayon (5)</strong> hanggang <strong>Lubos na Hindi Sumasang-ayon (1)</strong>, o <strong>N/A</strong> kung hindi naaangkop.</p>
+
+<div class="sq-dimension">
+<div class="sq-number">0</div>
+<div class="sq-text">Nasiyahan ako sa serbisyo na aking natanggap sa napuntahan na tanggapan.</div>
+<div class="sq-options">
+<label><input type="radio" name="sq0" value="5" required> 5</label>
+<label><input type="radio" name="sq0" value="4"> 4</label>
+<label><input type="radio" name="sq0" value="3"> 3</label>
+<label><input type="radio" name="sq0" value="2"> 2</label>
+<label><input type="radio" name="sq0" value="1"> 1</label>
+<label><input type="radio" name="sq0" value="N/A"> N/A</label>
+</div>
+</div>
+
+<div class="sq-dimension">
+<div class="sq-number">1</div>
+<div class="sq-text">Makatwiran ang oras na aking ginugol para sa pagproseso ng aking transaksyon.</div>
+<div class="sq-options">
+<label><input type="radio" name="sq1" value="5" required> 5</label>
+<label><input type="radio" name="sq1" value="4"> 4</label>
+<label><input type="radio" name="sq1" value="3"> 3</label>
+<label><input type="radio" name="sq1" value="2"> 2</label>
+<label><input type="radio" name="sq1" value="1"> 1</label>
+<label><input type="radio" name="sq1" value="N/A"> N/A</label>
+</div>
+</div>
+
+<div class="sq-dimension">
+<div class="sq-number">2</div>
+<div class="sq-text">Ang opisina ay sumusunod sa mga kinakailangang dokumento at mga hakbang batay sa impormasyong ibinigay.</div>
+<div class="sq-options">
+<label><input type="radio" name="sq2" value="5" required> 5</label>
+<label><input type="radio" name="sq2" value="4"> 4</label>
+<label><input type="radio" name="sq2" value="3"> 3</label>
+<label><input type="radio" name="sq2" value="2"> 2</label>
+<label><input type="radio" name="sq2" value="1"> 1</label>
+<label><input type="radio" name="sq2" value="N/A"> N/A</label>
+</div>
+</div>
+
+<div class="sq-dimension">
+<div class="sq-number">3</div>
+<div class="sq-text">Ang mga hakbang sa pagproseso, kasama na ang pagbabayad ay madali at simple lamang.</div>
+<div class="sq-options">
+<label><input type="radio" name="sq3" value="5" required> 5</label>
+<label><input type="radio" name="sq3" value="4"> 4</label>
+<label><input type="radio" name="sq3" value="3"> 3</label>
+<label><input type="radio" name="sq3" value="2"> 2</label>
+<label><input type="radio" name="sq3" value="1"> 1</label>
+<label><input type="radio" name="sq3" value="N/A"> N/A</label>
+</div>
+</div>
+
+<div class="sq-dimension">
+<div class="sq-number">4</div>
+<div class="sq-text">Mabilis at madali akong nakahanap ng impormasyon tungkol sa aking transaksyon mula sa opisina o sa website nito.</div>
+<div class="sq-options">
+<label><input type="radio" name="sq4" value="5" required> 5</label>
+<label><input type="radio" name="sq4" value="4"> 4</label>
+<label><input type="radio" name="sq4" value="3"> 3</label>
+<label><input type="radio" name="sq4" value="2"> 2</label>
+<label><input type="radio" name="sq4" value="1"> 1</label>
+<label><input type="radio" name="sq4" value="N/A"> N/A</label>
+</div>
+</div>
+
+<div class="sq-dimension">
+<div class="sq-number">5</div>
+<div class="sq-text">Nagbayad ako ng makatwirang halaga para sa aking transaksyon. <em>(Kung ang serbisyo ay ibinigay ng libre, maglagay ng tsek sa hanay ng N/A)</em></div>
+<div class="sq-options">
+<label><input type="radio" name="sq5" value="5" required> 5</label>
+<label><input type="radio" name="sq5" value="4"> 4</label>
+<label><input type="radio" name="sq5" value="3"> 3</label>
+<label><input type="radio" name="sq5" value="2"> 2</label>
+<label><input type="radio" name="sq5" value="1"> 1</label>
+<label><input type="radio" name="sq5" value="N/A"> N/A</label>
+</div>
+</div>
+
+<div class="sq-dimension">
+<div class="sq-number">6</div>
+<div class="sq-text">Pakiramdam ko ay patas ang opisina sa lahat, o 'walang palakasan', sa aking transaksyon.</div>
+<div class="sq-options">
+<label><input type="radio" name="sq6" value="5" required> 5</label>
+<label><input type="radio" name="sq6" value="4"> 4</label>
+<label><input type="radio" name="sq6" value="3"> 3</label>
+<label><input type="radio" name="sq6" value="2"> 2</label>
+<label><input type="radio" name="sq6" value="1"> 1</label>
+<label><input type="radio" name="sq6" value="N/A"> N/A</label>
+</div>
+</div>
+
+<div class="sq-dimension">
+<div class="sq-number">7</div>
+<div class="sq-text">Magalang akong trinato ng mga tauhan, at (kung sakaling ako ay humingi ng tulong) alam ko na sila ay handang tumulong sa akin.</div>
+<div class="sq-options">
+<label><input type="radio" name="sq7" value="5" required> 5</label>
+<label><input type="radio" name="sq7" value="4"> 4</label>
+<label><input type="radio" name="sq7" value="3"> 3</label>
+<label><input type="radio" name="sq7" value="2"> 2</label>
+<label><input type="radio" name="sq7" value="1"> 1</label>
+<label><input type="radio" name="sq7" value="N/A"> N/A</label>
+</div>
+</div>
+
+<div class="sq-dimension">
+<div class="sq-number">8</div>
+<div class="sq-text">Nakuha ko ang kinakailangan ko mula sa tanggapan ng gobyerno, kung tinanggihan man, ito ay sapat na ipinaliwanag sa akin.</div>
+<div class="sq-options">
+<label><input type="radio" name="sq8" value="5" required> 5</label>
+<label><input type="radio" name="sq8" value="4"> 4</label>
+<label><input type="radio" name="sq8" value="3"> 3</label>
+<label><input type="radio" name="sq8" value="2"> 2</label>
+<label><input type="radio" name="sq8" value="1"> 1</label>
+<label><input type="radio" name="sq8" value="N/A"> N/A</label>
+</div>
+</div>
+</div>
+
+<div class="form-field">
+<label>Mga Suhestiyon kung paano pa mapapabuti ang aming mga serbisyo (opsyonal):</label>
+<textarea id="surveySuggestions" rows="4" placeholder="I-type ang inyong mga suhestiyon dito..."></textarea>
+</div>
+
+<div class="button-group">
+<button type="button" id="backFromSurveyBtn" class="btn-secondary back-link">◀ BUMALIK SA ABOUT US</button>
+<button type="submit" class="submit-btn" id="surveySubmitBtn">ISUMITE ANG SURVEY ✓</button>
+</div>
+</form>
+</div>
+<footer>🇵🇭 TESDA PTC Calumpit – Client Satisfaction Survey | Kinukumpidensyal ang inyong mga kasagutan</footer>
+</div>
+
+<!-- PAGE 3: SURVEY THANK YOU -->
+<div id="surveyThankyouPage" class="page-container hidden">
+<div class="tesda-header">
+<div class="header-title">
+<div class="header-title-row">
+<div class="header-logo-left"><img src="ptc-logo.png" class="header-logo" alt="PTC Logo" onerror="this.style.display='none'"></div>
+<div class="header-title-container"><h1>TESDA PTC Calumpit<span>Salamat Po!</span></h1></div>
+<div class="header-logos-right"><img src="logo 1.png" class="header-logo" alt="Logo 1" onerror="this.style.display='none'"><img src="logo 2.png" class="header-logo" alt="Logo 2" onerror="this.style.display='none'"></div>
+</div>
+<p>Ang inyong kasagutan ay malaking tulong sa amin</p>
+</div>
+</div>
+<div class="survey-thankyou">
+<div class="check-icon" style="background: linear-gradient(135deg, #f5b042, #e09e3a);">✓</div>
+<div class="confirmation-title">Maraming Salamat sa Inyong Oras!</div>
+<div class="confirmation-message">Matagumpay na naisumite ang inyong Client Satisfaction Survey.<br>Ang inyong mga kasagutan ay makakatulong upang mas mapabuti pa ang aming serbisyo publiko.</div>
+<button id="surveyDoneBtn" class="btn-secondary">BUMALIK SA ABOUT US</button>
+</div>
+<footer>🇵🇭 TESDA PTC Calumpit – Client Satisfaction Survey | Maraming Salamat!</footer>
+</div>
+
+<!-- PAGE 4: REGISTRATION FORM -->
+<div id="registrationPage" class="page-container hidden">
+<div class="tesda-header">
+<div class="header-title">
+<div class="header-title-row">
+<div class="header-logo-left">
+<img src="ptc-logo.png" class="header-logo" alt="PTC Logo" onerror="this.style.display='none'">
+</div>
+<div class="header-title-container">
+<h1>TESDA PTC Calumpit<span>Online Registration</span></h1>
+</div>
+<div class="header-logos-right">
+<img src="logo 1.png" class="header-logo" alt="Logo 1" onerror="this.style.display='none'">
+<img src="logo 2.png" class="header-logo" alt="Logo 2" onerror="this.style.display='none'">
+</div>
+</div>
+<p>Training for Empowerment | Register for TVET Programs Online</p>
+</div>
+</div>
+<div class="form-body">
+<form id="enrollmentForm" novalidate>
+<div class="section-title"> QUALIFICATION </div>
+<div class="qual-grid">
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="Electrical Installation Maintenance (EIM) NC ll" id="q_eim2"> <label for="q_eim2">Electrical Installation Maintenance (EIM) NC ll</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="Electrical Installation Maintenance (EIM) NC lll" id="q_eim3"> <label for="q_eim3">Electrical Installation Maintenance (EIM) NC lll</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="Shielded metal arc welding (SMAW) NC l" id="q_smaw1"> <label for="q_smaw1">Shielded metal arc welding (SMAW) NC l</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="Shielded metal arc welding (SMAW) NC ll" id="q_smaw2"> <label for="q_smaw2">Shielded metal arc welding (SMAW) NC ll</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="Dressmaking NC ll" id="q_dress"> <label for="q_dress">Dressmaking NC ll</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="Driving NC II" id="q_driving"> <label for="q_driving">Driving NC II</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="PV Systems Installation NC II" id="q_pv_inst"> <label for="q_pv_inst">PV Systems Installation NC II</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="PV Systems Servicing NC III" id="q_pv_serv"> <label for="q_pv_serv">PV Systems Servicing NC III</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="Solar Powered Irrigation System (SPIS)" id="q_spis"> <label for="q_spis">Solar Powered Irrigation System (SPIS)</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="Produce Organic Concoctions and Extracts Leading to OAP NC II" id="q_organic"> <label for="q_organic">Produce Organic Concoctions and Extracts Leading to OAP NC II</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="Produce foods by Sugar Concentrates Leading to Food Processing NC II" id="q_food"> <label for="q_food">Produce foods by Sugar Concentrates Leading to Food Processing NC II</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="Barangay Health Service NC II" id="q_health"> <label for="q_health">Barangay Health Service NC II</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="Entrepreneurship PQF level IV" id="q_entrep"> <label for="q_entrep">Entrepreneurship PQF level IV</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="Community Based Trainers Methodology (CBTMC)" id="q_cbtmc"> <label for="q_cbtmc">Community Based Trainers Methodology (CBTMC)</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="Develop Learning Materials for E-learning Leading to TM II" id="q_tm2"> <label for="q_tm2">Develop Learning Materials for E-learning Leading to TM II</label></div>
+<div class="qual-item"><input type="radio" name="qualificationRadio" value="Facilitate e-Learning Sessions (FeLS) Leading to TM I" id="q_fels"> <label for="q_fels">Facilitate e-Learning Sessions (FeLS) Leading to TM I</label></div>
+</div>
+<small class="hint single-select-hint"> Select ONE qualification training program.</small>
+
+<div class="section-title"> Personal Information</div>
+<div class="grid-2">
+<div class="form-field"><label>Full Name (First Middle Last) *</label><input type="text" id="fullname" placeholder="e.g., JUAN B. CRUZ"></div>
+<div class="form-field"><label>Middle Name *</label><input type="text" id="middlename" placeholder="e.g., Bautista"></div>
+<div class="form-field"><label>Phone number *</label><input type="tel" id="phone" placeholder="09XX XXX XXXX"></div>
+<div class="form-field"><label>Complete mailing/residential address *</label><input type="text" id="address" placeholder="Street, Barangay, Municipality, Province"></div>
+<div class="form-field"><label>Email Address *</label><input type="email" id="email" placeholder="juancruz11@gmail.com"></div>
+<div class="form-field"><label>Sex: *</label>
+<div class="radio-group">
+<div><input type="radio" name="sex" value="Male" id="male"> <label for="male">Male</label></div>
+<div><input type="radio" name="sex" value="Female" id="female"> <label for="female">Female</label></div>
+</div>
+</div>
+<div class="form-field"><label>Date of Birth *</label><input type="date" id="dob"></div>
+<div class="form-field"><label>Age *</label><input type="number" id="age" placeholder="e.g., 25"></div>
+<div class="form-field"><label>CIVIL STATUS *</label>
+<select id="civilstatus">
+<option value="" disabled selected>-- Select --</option>
+<option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option><option>Separated</option>
+</select>
+</div>
+</div>
+
+<div class="section-title">Documentary Requirements *</div>
+<div class="checkbox-group" id="requirementsGroup">
+<div class="check-item"><input type="checkbox" value="NONE" id="req_none"> <label for="req_none">NONE</label></div>
+<div class="check-item"><input type="checkbox" value="COPY OF BIRTH CERTIFICATE" id="req_birth"> <label for="req_birth">COPY OF BIRTH CERTIFICATE</label></div>
+<div class="check-item"><input type="checkbox" value="HIGH SCHOOL/ALS RATING CARD/DIPLOMA/TOR" id="req_hs"> <label for="req_hs">HIGH SCHOOL/ALS RATING CARD/DIPLOMA/TOR</label></div>
+<div class="check-item"><input type="checkbox" value="BARANGAY CLEARANCE" id="req_barangay"> <label for="req_barangay">BARANGAY CLEARANCE</label></div>
+<div class="check-item"><input type="checkbox" value="BARANGAY HEALTH CERTIFICATE OR VACCINATION CARD" id="req_healthcert"> <label for="req_healthcert">BARANGAY HEALTH CERTIFICATE OR VACCINATION CARD</label></div>
+<div class="check-item"><input type="checkbox" value="1X1 ID PICTURE ( WHITE BACKGROUND WITH COLLAR)" id="req_id"> <label for="req_id">1X1 ID PICTURE (WHITE BACKGROUND WITH COLLAR)</label></div>
+<div class="check-item"><input type="checkbox" value="COPY OF MARRIAGE CERTIFICATE (FOR MARRIED WOMEN)" id="req_marriage"> <label for="req_marriage">COPY OF MARRIAGE CERTIFICATE (FOR MARRIED WOMEN)</label></div>
+</div>
+<small class="hint">📄 Please check all documents you are submitting.</small>
+
+<div class="button-group">
+<button type="button" id="clearFormBtn" class="btn-secondary btn-clear">CLEAR FORM</button>
+<button type="submit" class="submit-btn" id="submitBtn">SUBMIT ONLINE REGISTRATION</button>
+</div>
+<button type="button" id="backToAboutFromRegBtn" class="btn-secondary back-link" style="width:100%; margin-top: 1rem;">◀ BACK TO ABOUT US</button>
+</form>
+</div>
+<footer>🇵🇭 TESDA PTC Calumpit – Online Registration for Training | UTPRAS Program</footer>
+</div>
+
+<!-- PAGE 5: CONFIRMATION -->
+<div id="confirmationContainer" class="page-container hidden">
+<div class="tesda-header">
+<div class="header-title">
+<div class="header-title-row">
+<div class="header-logo-left"><img src="ptc-logo.png" class="header-logo" alt="PTC Logo" onerror="this.style.display='none'"></div>
+<div class="header-title-container"><h1>TESDA PTC Calumpit<span>Online Registration</span></h1></div>
+<div class="header-logos-right"><img src="logo 1.png" class="header-logo" alt="Logo 1" onerror="this.style.display='none'"><img src="logo 2.png" class="header-logo" alt="Logo 2" onerror="this.style.display='none'"></div>
+</div>
+<p>Training for Empowerment | Your journey starts here</p>
+</div>
+</div>
+<div class="confirmation-body">
+<div class="check-icon">✓</div>
+<div class="confirmation-title">Thank You for Completing Your Registration!</div>
+<div class="confirmation-message">Your application has been successfully submitted to TESDA PTC-CALUMPIT.</div>
+<div class="info-card">
+<p><strong>👤 Full Name:</strong> <span id="confirmName">—</span></p>
+<p><strong>📞 Contact:</strong> <span id="confirmPhone">—</span></p>
+<p><strong>📧 Email:</strong> <span id="confirmEmail">—</span></p>
+<p><strong>🎓 Selected Qualification:</strong> <span id="confirmQual">—</span></p>
+<p><strong>📅 Registration Date:</strong> <span id="confirmDate">—</span></p>
+</div>
+<div class="whats-next-box">
+<p class="whats-next-title">📢 WHAT'S NEXT?</p>
+<p>✅ You are now officially registered in the training program.</p>
+<p>✅ Please wait for a call, text message, or email from TESDA PTC-Calumpit regarding your training schedule.</p>
+<p>✅ Keep your reference number for any follow-up inquiries.</p>
+</div>
+<div class="ref-number" id="referenceNumber">REF: TESPTC-XXXXXXXX</div>
+<button id="newRegistrationBtn" class="btn-secondary">➕ Register Another Applicant</button>
+</div>
+<footer>🇵🇭 TESDA PTC Calumpit – Online Registration for Training | UTPRAS Program</footer>
+</div>
+
+<script>
+const REGISTRATION_SHEET_URL = "https://script.google.com/macros/s/AKfycbyJFbnBzGq0jODV7IUyzKHwjY-Ixn-Jrw9QFJQHJPRYiEIsIqOSSlJULqSCCjIjCOyhPg/exec";
+const SURVEY_SHEET_URL = "https://script.google.com/macros/s/AKfycbz2SUVYoNX1Dx-S-p30ip0ZhKlazrIljp2WUPMixYbJubap14WEab0jFnqBppmNB_xIKA/exec";
+
+(function() {
+const aboutPage = document.getElementById('aboutPage');
+const registrationPage = document.getElementById('registrationPage');
+const confirmationContainer = document.getElementById('confirmationContainer');
+const surveyPage = document.getElementById('surveyPage');
+const surveyThankyouPage = document.getElementById('surveyThankyouPage');
+const aboutNextBtn = document.getElementById('aboutNextBtn');
+const backToAboutFromRegBtn = document.getElementById('backToAboutFromRegBtn');
+const openSurveyBtn = document.getElementById('openSurveyBtn');
+const backFromSurveyBtn = document.getElementById('backFromSurveyBtn');
+const surveyDoneBtn = document.getElementById('surveyDoneBtn');
+const form = document.getElementById('enrollmentForm');
+const submitBtn = document.getElementById('submitBtn');
+const clearFormBtn = document.getElementById('clearFormBtn');
+const surveyForm = document.getElementById('surveyForm');
+const surveySubmitBtn = document.getElementById('surveySubmitBtn');
+
+// Navigation: About -> Registration
+aboutNextBtn.addEventListener('click', () => {
+aboutPage.classList.add('hidden');
+registrationPage.classList.remove('hidden');
+window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Navigation: Registration -> About
+backToAboutFromRegBtn.addEventListener('click', () => {
+registrationPage.classList.add('hidden');
+aboutPage.classList.remove('hidden');
+window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Navigation: About -> Survey
+openSurveyBtn.addEventListener('click', () => {
+aboutPage.classList.add('hidden');
+surveyPage.classList.remove('hidden');
+window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Navigation: Survey -> About
+backFromSurveyBtn.addEventListener('click', () => {
+surveyPage.classList.add('hidden');
+aboutPage.classList.remove('hidden');
+window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Navigation: Survey Thank You -> About
+surveyDoneBtn.addEventListener('click', () => {
+surveyThankyouPage.classList.add('hidden');
+aboutPage.classList.remove('hidden');
+window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Auto-set survey date to today
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('surveyDate').value = today;
+
+function generateReference() { 
+const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789'; 
+let ref = 'TESPTC-'; 
+for (let i = 0; i < 8; i++) ref += chars.charAt(Math.floor(Math.random() * chars.length)); 
+return ref; 
+}
+
+// --- REGISTRATION FORM LOGIC ---
+function collectFormData() {
+const selectedQualRadio = document.querySelector('input[name="qualificationRadio"]:checked');
+if (!selectedQualRadio) { alert('❌ Please select ONE Qualification training program.'); return null; }
+const selectedQual = selectedQualRadio.value;
+const fullname = document.getElementById('fullname').value.trim(), middlename = document.getElementById('middlename').value.trim(), phone = document.getElementById('phone').value.trim(), address = document.getElementById('address').value.trim(), email = document.getElementById('email').value.trim(), sexRadio = document.querySelector('input[name="sex"]:checked'), dob = document.getElementById('dob').value, ageRaw = document.getElementById('age').value.trim(), civil = document.getElementById('civilstatus').value;
+if (!fullname) { alert('Full Name required'); return null; } 
+if (!middlename) { alert('Middle Name required'); return null; } 
+if (!phone) { alert('Phone required'); return null; } 
+if (!address) { alert('Address required'); return null; } 
+if (!email || !email.includes('@')) { alert('Valid email required'); return null; } 
+if (!sexRadio) { alert('Select sex'); return null; } 
+if (!dob) { alert('Date of birth required'); return null; } 
+if (!ageRaw || isNaN(parseInt(ageRaw)) || parseInt(ageRaw) < 15 || parseInt(ageRaw) > 100) { alert('Valid age 15-100 required'); return null; } 
+if (!civil || civil === "") { alert('Civil status required'); return null; }
+const reqCheckboxes = document.querySelectorAll('#requirementsGroup input[type="checkbox"]'); 
+let selectedDocs = []; 
+reqCheckboxes.forEach(cb => { if (cb.checked) selectedDocs.push(cb.value); }); 
+if (selectedDocs.length === 0) { alert('Please check at least one documentary requirement.'); return null; }
+return { 
+timestamp: new Date().toLocaleString('en-PH', { timeZone: 'Asia/Manila' }), 
+fullname, middlename, phone, address, email, 
+sex: sexRadio.value, dob, age: parseInt(ageRaw), civil, 
+qualifications: selectedQual, 
+requirements: selectedDocs.join(', '), 
+reference: generateReference() 
+};
+}
+
+async function submitToGoogleSheets(url, formData) { 
+try { 
+const payload = new URLSearchParams(); 
+Object.keys(formData).forEach(key => payload.append(key, formData[key])); 
+await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: payload.toString() }); 
+return { success: true }; 
+} catch (error) { 
+console.error(error); 
+return { success: false, error: error.message }; 
+} 
+}
+
+function showConfirmation(data) { 
+document.getElementById('confirmName').innerText = data.fullname + ' ' + data.middlename; 
+document.getElementById('confirmPhone').innerText = data.phone; 
+document.getElementById('confirmEmail').innerText = data.email; 
+document.getElementById('confirmQual').innerText = data.qualifications; 
+document.getElementById('confirmDate').innerText = data.timestamp; 
+document.getElementById('referenceNumber').innerText = data.reference; 
+registrationPage.classList.add('hidden'); 
+confirmationContainer.classList.remove('hidden'); 
+window.scrollTo({ top: 0, behavior: 'smooth' }); 
+}
+
+function resetRegistrationForm() { 
+form.reset(); 
+document.querySelectorAll('input[name="qualificationRadio"]').forEach(radio => radio.checked = false); 
+document.querySelectorAll('#requirementsGroup input[type="checkbox"]').forEach(cb => cb.checked = false); 
+document.querySelectorAll('input[name="sex"]').forEach(radio => radio.checked = false); 
+document.getElementById('civilstatus').selectedIndex = 0; 
+document.getElementById('dob').value = ''; 
+document.getElementById('age').value = ''; 
+}
+
+clearFormBtn.addEventListener('click', () => { 
+if (confirm("⚠️ CLEAR FORM? This will reset all fields.")) resetRegistrationForm(); 
+});
+
+form.addEventListener('submit', async (e) => { 
+e.preventDefault(); 
+const formData = collectFormData(); 
+if (!formData) return; 
+submitBtn.disabled = true; 
+const originalText = submitBtn.innerHTML; 
+submitBtn.innerHTML = '<span class="loading-spinner"></span> SUBMITTING...'; 
+await submitToGoogleSheets(REGISTRATION_SHEET_URL, formData); 
+showConfirmation(formData); 
+submitBtn.disabled = false; 
+submitBtn.innerHTML = originalText; 
+});
+
+document.getElementById('newRegistrationBtn').addEventListener('click', () => { 
+resetRegistrationForm(); 
+confirmationContainer.classList.add('hidden'); 
+aboutPage.classList.remove('hidden'); 
+window.scrollTo({ top: 0, behavior: 'smooth' }); 
+});
+
+// None checkbox logic for requirements
+const noneCheckbox = document.getElementById('req_none'), otherReq = document.querySelectorAll('#requirementsGroup input[type="checkbox"]:not(#req_none)');
+if (noneCheckbox) noneCheckbox.addEventListener('change', function() { 
+if (noneCheckbox.checked) otherReq.forEach(cb => cb.checked = false); 
+});
+otherReq.forEach(cb => { 
+cb.addEventListener('change', function() { 
+if (cb.checked && noneCheckbox) noneCheckbox.checked = false; 
+}); 
+});
+
+// Age auto-calculation
+document.getElementById('dob').addEventListener('change', function() { 
+const birthDate = new Date(this.value); 
+const todayDate = new Date(); 
+let age = todayDate.getFullYear() - birthDate.getFullYear(); 
+const monthDiff = todayDate.getMonth() - birthDate.getMonth(); 
+if (monthDiff < 0 || (monthDiff === 0 && todayDate.getDate() < birthDate.getDate())) age--; 
+if (age >= 0 && age <= 120) document.getElementById('age').value = age; 
+else document.getElementById('age').value = ''; 
+});
+
+// --- SURVEY FORM LOGIC ---
+function collectSurveyData() {
+const clientType = document.getElementById('surveyClientType').value;
+const surveyDate = document.getElementById('surveyDate').value;
+const surveyName = document.getElementById('surveyName').value.trim();
+const surveyEmail = document.getElementById('surveyEmail').value.trim();
+const surveySexRadio = document.querySelector('input[name="surveySex"]:checked');
+const surveyPhone = document.getElementById('surveyPhone').value.trim();
+const surveyServiceType = document.getElementById('surveyServiceType').value;
+
+if (!clientType) { alert('Mangyaring pumili ng Uri ng Kliyente.'); return null; }
+if (!surveyDate) { alert('Mangyaring ilagay ang Petsa.'); return null; }
+if (!surveyName) { alert('Mangyaring ilagay ang Pangalan.'); return null; }
+if (!surveyEmail || !surveyEmail.includes('@')) { alert('Mangyaring maglagay ng wastong Email Address.'); return null; }
+if (!surveySexRadio) { alert('Mangyaring pumili ng Kasarian.'); return null; }
+if (!surveyPhone) { alert('Mangyaring ilagay ang Numero ng Telepono.'); return null; }
+if (!surveyServiceType) { alert('Mangyaring pumili ng Uri ng Serbisyo.'); return null; }
+
+// CC1
+const cc1Radio = document.querySelector('input[name="cc1"]:checked');
+if (!cc1Radio) { alert('Mangyaring sagutan ang CC1.'); return null; }
+
+// CC2
+const cc2Radio = document.querySelector('input[name="cc2"]:checked');
+if (!cc2Radio) { alert('Mangyaring sagutan ang CC2.'); return null; }
+
+// CC3
+const cc3Radio = document.querySelector('input[name="cc3"]:checked');
+if (!cc3Radio) { alert('Mangyaring sagutan ang CC3.'); return null; }
+
+// Service Quality Dimensions
+for (let i = 0; i <= 8; i++) {
+const sqRadio = document.querySelector('input[name="sq' + i + '"]:checked');
+if (!sqRadio) { alert('Mangyaring sagutan ang Service Quality Dimension ' + i + '.'); return null; }
+}
+
+const suggestions = document.getElementById('surveySuggestions').value.trim();
+
+return {
+timestamp: new Date().toLocaleString('en-PH', { timeZone: 'Asia/Manila' }),
+clientType,
+surveyDate,
+surveyName,
+surveyEmail,
+surveySex: surveySexRadio.value,
+surveyPhone,
+surveyServiceType,
+cc1: cc1Radio.value,
+cc2: cc2Radio.value,
+cc3: cc3Radio.value,
+sq0: document.querySelector('input[name="sq0"]:checked').value,
+sq1: document.querySelector('input[name="sq1"]:checked').value,
+sq2: document.querySelector('input[name="sq2"]:checked').value,
+sq3: document.querySelector('input[name="sq3"]:checked').value,
+sq4: document.querySelector('input[name="sq4"]:checked').value,
+sq5: document.querySelector('input[name="sq5"]:checked').value,
+sq6: document.querySelector('input[name="sq6"]:checked').value,
+sq7: document.querySelector('input[name="sq7"]:checked').value,
+sq8: document.querySelector('input[name="sq8"]:checked').value,
+suggestions: suggestions || 'Wala'
+};
+}
+
+function resetSurveyForm() {
+surveyForm.reset();
+document.getElementById('surveyDate').value = today;
+}
+
+surveyForm.addEventListener('submit', async (e) => {
+e.preventDefault();
+const surveyData = collectSurveyData();
+if (!surveyData) return;
+surveySubmitBtn.disabled = true;
+const originalText = surveySubmitBtn.innerHTML;
+surveySubmitBtn.innerHTML = '<span class="loading-spinner"></span> ISINUSUMITE...';
+await submitToGoogleSheets(SURVEY_SHEET_URL, surveyData);
+surveyPage.classList.add('hidden');
+surveyThankyouPage.classList.remove('hidden');
+window.scrollTo({ top: 0, behavior: 'smooth' });
+surveySubmitBtn.disabled = false;
+surveySubmitBtn.innerHTML = originalText;
+resetSurveyForm();
+});
+
+})();
+</script>
+</body>
+</html>
